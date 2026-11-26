@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>佳里奇美醫院｜醫療團隊急救演習評核表（主審 / 副審B 共用版）</title>
+<meta name="theme-color" content="#102f4a">
+<style>
+:root{
+  --navy:#102f4a;--blue:#2684ff;--green:#20a66a;--red:#df4b4b;
+  --orange:#f2a927;--text:#17324a;--muted:#6d8192;--bg:#edf2f6;--shadow:0 6px 20px rgba(16,47,74,.08)
+}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;line-height:1.5}
+
+.sticky-hud{
+  position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;
+  padding:10px 16px;box-shadow:0 4px 16px rgba(0,0,0,.22);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px
+}
+.hud-title h1{margin:0;font-size:16px}
+.hud-title small{opacity:.85;font-size:11px}
+.role-tabs{display:flex;gap:6px;background:rgba(255,255,255,.12);padding:4px;border-radius:10px}
+.role-tab{border:0;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;background:transparent;color:#cbd5e1;transition:.15s}
+.role-tab.active{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+
+.hud-right{display:flex;align-items:center;gap:10px}
+.hud-progress{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:9px;font-size:12px;font-weight:800;text-align:center}
+.hud-progress span{display:block;font-size:10px;opacity:.8}
+.hud-score-box{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);padding:5px 14px;border-radius:10px;text-align:right}
+.hud-score-box span{font-size:11px;opacity:.9}
+.hud-score-box strong{font-size:22px;color:#4ade80;margin-left:5px;font-variant-numeric:tabular-nums}
+
+.container{max-width:1050px;margin:auto;padding:14px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.sec-head{font-size:16px;font-weight:900;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #eef3f7;padding-bottom:8px;flex-wrap:wrap;gap:8px}
+.sec-badge{background:#dbeaff;color:#1766a8;padding:4px 12px;border-radius:999px;font-size:12px}
+
+.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.meta-field label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:3px}
+.meta-field input{width:100%;padding:8px 10px;border:1.5px solid #cbd8e3;border-radius:8px;font-size:14px;font-weight:700;color:var(--navy)}
+
+.hfe-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  background:#f0f7ff;border:1.5px solid #bae0ff;border-radius:12px;padding:10px 14px;margin-bottom:14px
+}
+.hfe-bar-info{font-size:13px;font-weight:800;color:#1e3a8a}
+.btn-quick-full{
+  background:var(--green);color:#fff;border:0;border-radius:9px;padding:8px 14px;
+  font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(32,166,106,.25)
+}
+
+.item-row{
+  padding:14px 12px;border-bottom:1px solid #eef3f7;border-radius:12px;margin-bottom:6px;
+  display:flex;flex-direction:column;gap:10px;transition:.2s;border:1.5px solid transparent
+}
+.item-row.unrated{border-color:#fed7aa;background:#fffaf5}
+.item-top{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.item-title{font-weight:800;font-size:15px;color:var(--navy)}
+.unrated-tag{
+  display:inline-block;background:#ffedd5;color:#c2410c;font-size:10px;font-weight:900;
+  padding:2px 6px;border-radius:5px;margin-right:6px;vertical-align:middle
+}
+.item-note{font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;display:inline-block;padding:2px 8px;border-radius:6px;margin-top:4px;font-weight:700}
+
+.micro-timer-box{
+  display:inline-flex;align-items:center;gap:8px;margin-top:6px;
+  background:#f1f5f9;border:1.5px solid #cbd5e1;padding:5px 10px;border-radius:9px
+}
+.mt-btn{border:0;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:800;cursor:pointer;background:var(--navy);color:#fff}
+.mt-btn.running{background:var(--red);animation:pulseBtn 1s infinite}
+@keyframes pulseBtn{0%{opacity:1}50%{opacity:.75}100%{opacity:1}}
+.mt-display{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--navy)}
+.mt-status{font-size:11px;font-weight:800}
+.mt-status.pass{color:#16a34a}.mt-status.fail{color:#dc2626}
+
+.score-pills{display:flex;gap:8px;flex-wrap:wrap}
+.s-pill{
+  border:2px solid #d5e0e8;background:#f8fafc;color:var(--navy);border-radius:11px;
+  padding:10px 14px;min-width:88px;text-align:center;cursor:pointer;font-weight:800;transition:.12s
+}
+.s-pill small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.s-pill.sel-full{background:var(--green);border-color:var(--green);color:#fff}.s-pill.sel-full small{color:#e6f7ef}
+.s-pill.sel-part{background:var(--orange);border-color:#d97706;color:#172a3b}.s-pill.sel-part small{color:#451a03}
+.s-pill.sel-zero{background:var(--red);border-color:var(--red);color:#fff}.s-pill.sel-zero small{color:#fee2e2}
+
+.equip-check{border:2px solid #d5e0e8;background:#f8fafc;color:var(--navy);border-radius:10px;padding:9px 12px;cursor:pointer;font-size:13px;font-weight:800;transition:.12s}
+.equip-check.checked{background:#e0f2fe;border-color:var(--blue);color:#0369a1}
+
+.deduct-drawer{
+  background:#fef2f2;border:1.5px solid #fecaca;border-radius:10px;padding:9px 12px;
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap
+}
+.deduct-label{font-size:12px;font-weight:900;color:#991b1b;margin-right:4px}
+.d-chip{
+  border:1px solid #fca5a5;background:#fff;color:#991b1b;border-radius:999px;
+  padding:4px 10px;font-size:12px;font-weight:800;cursor:pointer;transition:.12s
+}
+.d-chip.selected{background:#dc2626;color:#fff;border-color:#dc2626}
+
+textarea{width:100%;padding:12px;border:1.5px solid #cbd8e3;border-radius:10px;font-size:14px;font-family:inherit;min-height:80px;resize:vertical}
+
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:11px;padding:13px 18px;font-size:14px;font-weight:800;cursor:pointer;transition:.15s}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-cloud{background:var(--green);color:#fff;flex:1.2;box-shadow:0 4px 12px rgba(32,166,106,.28)}
+.btn-primary{background:var(--blue);color:#fff;flex:1}
+.btn-dark{background:#334155;color:#fff}
+.btn-neutral{background:#e4e9ee;color:#243d52}
+
+.copyright-foot{font-size:12px;color:#7f1d1d;background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:12px 16px;line-height:1.6;margin-top:14px}
+@media(max-width:768px){
+  .meta-grid{grid-template-columns:1fr}
+  .item-top{grid-template-columns:1fr}
+  .score-pills{width:100%}.s-pill{flex:1}
+}
+</style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
+
+<header class="sticky-hud">
+  <div class="hud-title">
+    <h1>佳里奇美醫院｜醫療團隊急救演習評核表</h1>
+    <small>主審 / 副審B 共用 100 分制 × 雲端試算表同步｜專科護理師 曾妍鳳 製</small>
+  </div>
+  <div class="role-tabs">
+    <button type="button" class="role-tab active" id="tabChief" onclick="switchRole('chief')">👨‍⚖️ 【主審】評核表</button>
+    <button type="button" class="role-tab" id="tabSubB" onclick="switchRole('subB')">👩‍⚕️ 【副審B】評核表</button>
+  </div>
+  <div class="hud-right">
+    <div class="hud-progress">
+      <span>完成進度</span>
+      <div id="progressDisplay">0 / 12 題</div>
+    </div>
+    <div class="hud-score-box">
+      <span>目前總分</span>
+      <strong id="totalScoreDisplay">0 / 100</strong>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <section class="card">
+    <div class="meta-grid">
+      <div class="meta-field"><label>演習地點 / 單位</label><input type="text" id="drillLocation" placeholder="例：5A 病房 / 門診區"></div>
+      <div class="meta-field"><label>評核日期</label><input type="date" id="drillDate"></div>
+      <div class="meta-field"><label>評核人員姓名</label><input type="text" id="evaluatorName" placeholder="請輸入評核者姓名"></div>
+    </div>
+  </section>
+
+  <div class="hfe-bar">
+    <div class="hfe-bar-info">💡 提示：點擊頂部藍色列可切換「主審」或「副審B」；點選扣分項目會自動展開快捷扣分膠囊</div>
+    <button type="button" class="btn-quick-full" onclick="fillRemainingFull()">⚡ 其餘未評項目一鍵帶入滿分</button>
+  </div>
+
+  <div id="rubricContainer"></div>
+
+  <section class="card">
+    <div class="sec-head"><span>📝 評核人員整體建議與雲端匯出</span></div>
+    <textarea id="overallComment" placeholder="可補充其他觀察建議（系統上傳與匯出時會自動整理滿分亮點與扣分原因）..."></textarea>
+    <div class="btn-row">
+      <button type="button" class="btn btn-cloud" id="uploadBtn" onclick="uploadToGoogleSheet()">☁️ 一鍵上傳 Google 試算表</button>
+      <button type="button" class="btn btn-primary" onclick="copyReport()">📋 一鍵複製報告（可貼上）</button>
+      <button type="button" class="btn btn-dark" onclick="exportCSV()">📊 下載備援 CSV</button>
+      <button type="button" class="btn btn-neutral" onclick="resetForm()">↻ 清空重評</button>
+    </div>
+    <div id="statusMsg" style="font-size:13px;font-weight:800;color:var(--green);margin-top:8px"></div>
+  </section>
+
+  <div class="copyright-foot" id="copyrightSection">
+    <strong>⛔ 版權所有・禁止複製、拷貝與轉用：</strong>本數位評核工具架構與程式碼由 <strong>佳里奇美醫院 專科護理師 曾妍鳳</strong> 設計製作。未經授權嚴禁複製、拷貝、修改或轉作他用（唯獨「一鍵複製報告」按鈕供評核人員匯出成績使用）。
+  </div>
+</div>
+
+<script>
+const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw3bZBEeNgPqg2WClsn4h4X8IV0M2qw2H8_9-dABtGf_SY0RWQ8A43-GFxobU7r-2x0Eg/exec";
+document.getElementById("drillDate").valueAsDate = new Date();
+
+document.addEventListener("keydown", function(e){
+  const isInput = ["INPUT","TEXTAREA"].includes(document.activeElement?.tagName);
+  if (e.key === "F12" || (e.ctrlKey && ["u","s"].includes(e.key.toLowerCase())) || (!isInput && e.ctrlKey && ["c","a"].includes(e.key.toLowerCase()))) {
+    e.preventDefault();
+  }
+});
+
+function triggerHaptic() {
+  if (navigator.vibrate) navigator.vibrate(45);
+}
+
+const RUBRICS = {
+  chief: {
+    name: "【主審】醫療團隊急救演習評核表",
+    sheetName: "主審評核",
+    sections: [
+      {
+        title: "一、啟動機制", max: 30,
+        items: [
+          { id: "c1", text: "1999 訊息提供合宜：999『樓別』『單位 區域』(10分)", note: "未說 A 棟或 B 棟扣 5 分", maxVal: 10,
+            deductReasons: ["未說A/B棟", "未說樓層/單位區域", "語速過快不清楚"],
+            opts: [{l:"全部做到",v:10,t:"full"},{l:"部分做到",v:5,t:"part"},{l:"完全沒做",v:0,t:"zero"}] },
+          { id: "c2", text: "總機啟動廣播 (5分)", note: "", maxVal: 5,
+            deductReasons: ["總機廣播延遲", "廣播地點錯誤"],
+            opts: [{l:"全部做到",v:5,t:"full"},{l:"完全沒做",v:0,t:"zero"}] },
+          { id: "c3", text: "啟動 999 後急救設備支援適當 (15分)", note: "Ambubag、急救車、電擊器三者缺一不可（各 5 分，可複選）", maxVal: 15,
+            isMultiEquip: true, equips: ["Ambubag (5分)","急救車 (5分)","電擊器 (5分)"] }
+        ]
+      },
+      {
+        title: "二、CPCR 小組運作執行狀況", max: 70,
+        items: [
+          { id: "c4", text: "急救地點安置合宜（重視隱私）(10分)", note: "是否有隱密空間或疏散民眾", maxVal: 10,
+            deductReasons: ["未拉圍簾/屏風", "未疏散圍觀民眾"],
+            opts: [{l:"全部做到",v:10,t:"full"},{l:"部分做到",v:5,t:"part"},{l:"完全沒做",v:0,t:"zero"}] },
+          { id: "c5", text: "安撫家屬 (5分)", note: "", maxVal: 5,
+            deductReasons: ["無人專責安撫家屬", "家屬干擾急救動線"],
+            opts: [{l:"全部做到",v:5,t:"full"},{l:"完全沒做",v:0,t:"zero"}] },
+          { id: "c6", text: "急救小組到達前，發生單位成立之急救團隊（含醫師）處理順暢 (10分)", note: "配合 ACLS guideline 先壓胸", maxVal: 10,
+            deductReasons: ["未先開始壓胸", "現場指揮混亂", "分工不明確"],
+            opts: [{l:"全部做到",v:10,t:"full"},{l:"部分做到",v:5,t:"part"},{l:"完全沒做",v:0,t:"zero"}] },
+          { id: "c7", text: "急救小組到達時，發生單位是否交班 (10分)", note: "", maxVal: 10,
+            deductReasons: ["交班不完整(缺病史/事件經過)", "未主動向Leader交班"],
+            opts: [{l:"全部做到",v:10,t:"full"},{l:"部分做到",v:5,t:"part"},{l:"完全沒做",v:0,t:"zero"}] },
+          { id: "c8", text: "支援醫、護急救團隊到達事件現場（含醫師、護理師及專師）(10分)", note: "3分鐘內到達:10分｜5分鐘內到達:5分｜>5分鐘到達:0分", maxVal: 10,
+            deductReasons: ["超過3分鐘到達", "超過5分鐘到達", "成員缺席(醫師/專師/護理師)"],
+            opts: [{l:"≤3分鐘",v:10,t:"full"},{l:"≤5分鐘",v:5,t:"part"},{l:">5分鐘",v:0,t:"zero"}] },
+          { id: "c9", text: "急救過程中連絡原照護醫師團隊與病房主護 (5分)", note: "非住院個案不扣分；有聯絡醫師及主護給 5 分，少一個扣 2 分", maxVal: 5,
+            deductReasons: ["未聯絡原照護醫師", "未聯絡病房主護"],
+            opts: [{l:"全聯絡(5分)",v:5,t:"full"},{l:"少一個(3分)",v:3,t:"part"},{l:"未聯絡(0分)",v:0,t:"zero"}] },
+          { id: "c10", text: "急救團隊運作時訊息交換清楚、通暢 (10分)", note: "醫囑執行與覆誦完整性", maxVal: 10,
+            deductReasons: ["口頭醫囑未覆誦(Read-back)", "給藥後未回報完成", "現場太吵雜無閉環溝通"],
+            opts: [{l:"全部做到",v:10,t:"full"},{l:"部分做到",v:5,t:"part"},{l:"完全沒做",v:0,t:"zero"}] },
+          { id: "c11", text: "急救後聯絡作業：加護病房、急診或手術 777 (5分)", note: "", maxVal: 5,
+            deductReasons: ["未提前聯繫接收單位/777", "交班資訊不全"],
+            opts: [{l:"全部做到",v:5,t:"full"},{l:"完全沒做",v:0,t:"zero"}] },
+          { id: "c12", text: "轉送作業流程順暢（設備、電梯管控）(5分)", note: "有沒有人員按電梯", maxVal: 5,
+            deductReasons: ["無人提前管控電梯", "未攜帶監視器/氧氣筒轉送"],
+            opts: [{l:"全部做到",v:5,t:"full"},{l:"完全沒做",v:0,t:"zero"}] }
+        ]
+      }
+    ]
+  },
+  subB: {
+    name: "【副審B】醫療團隊急救演習評核表",
+    sheetName: "副審B評核",
+    sections: [
+      {
+        title: "一、現場人員 BLS 操作", max: 40,
+        items: [
+          { id: "b1", text: "病人意識改變、叫病人是否有反應（第一個叫）(5分)", note: "", maxVal: 5,
+            deductReasons: ["未拍打雙肩確認意識", "呼叫聲音太小"],
+            opts: [{l:"做到(5分)",v:5,t:"full"},{l:"沒做(0分)",v:0,t:"zero"}] },
+          { id: "b2", text: "病人無反應，立即求救（第二個叫），不可離開病人身邊 (5分)", note: "", maxVal: 5,
+            deductReasons: ["發現者離開病人身邊", "未指定人員啟動999/拿急救車"],
+            opts: [{l:"做到(5分)",v:5,t:"full"},{l:"沒做(0分)",v:0,t:"zero"}] },
+          { id: "b3", text: "病人無反應後，立即確認有無脈搏（觀察呼吸）(5分)", note: "確認有無脈搏需在 10 秒內完成", maxVal: 5,
+            microTimer: { limitSec: 10, btnLabel: "⏱ 10秒脈搏檢核" },
+            deductReasons: ["評估超過10秒", "未同時觀察呼吸與頸動脈"],
+            opts: [{l:"做到(5分)",v:5,t:"full"},{l:"沒做(0分)",v:0,t:"zero"}] },
+          { id: "b4", text: "無脈搏立即壓胸，壓胸與吹氣比（30:2）(5分)", note: "發現無脈搏 → 壓胸需在 1 分鐘內執行", maxVal: 5,
+            microTimer: { limitSec: 60, btnLabel: "⏱ 1分鐘壓胸啟動檢核" },
+            deductReasons: ["超過1分鐘才開始壓胸", "30:2比例錯誤", "未放硬板/床墊洩氣"],
+            opts: [{l:"做到(5分)",v:5,t:"full"},{l:"沒做(0分)",v:0,t:"zero"}] },
+          { id: "b5", text: "執行壓胸：快快壓、用力壓、不中斷 (15分)", note: "快快壓(100-120次/min)、用力壓(深度5-6cm)、中斷不可大於10秒", maxVal: 15,
+            deductReasons: ["速度太慢(<100/min)", "速度太快(>120/min)", "深度不足(<5cm)", "胸部回彈不完全", "壓胸中斷>10秒"],
+            opts: [{l:"全部做到(15)",v:15,t:"full"},{l:"部分做到(5)",v:5,t:"part"},{l:"完全沒做(0)",v:0,t:"zero"}] },
+          { id: "b6", text: "執行壓胸與換手（原則每 5 個循環或 2 分鐘）(5分)", note: "", maxVal: 5,
+            deductReasons: ["超過2分鐘未換手", "換手動作太慢導致中斷>10秒"],
+            opts: [{l:"做到(5分)",v:5,t:"full"},{l:"沒做(0分)",v:0,t:"zero"}] }
+        ]
+      },
+      {
+        title: "二、急救小組運作執行狀況", max: 60,
+        items: [
+          { id: "b7", text: "氧氣設備取得流程（設備、流量、時機）(10分)", note: "", maxVal: 10,
+            deductReasons: ["氧氣流量未開至15L/min", "面罩密合度不足", "過度換氣(擠壓太快)"],
+            opts: [{l:"全部做到(10)",v:10,t:"full"},{l:"部分做到(5)",v:5,t:"part"},{l:"完全沒做(0)",v:0,t:"zero"}] },
+          { id: "b8", text: "藥物取得流程（劑量、途徑、時機）(10分)", note: "藥物正確、回覆確認", maxVal: 10,
+            deductReasons: ["Epi給藥間隔錯誤", "給藥後未Flush/抬高手臂", "未執行口頭覆誦確認"],
+            opts: [{l:"全部做到(10)",v:10,t:"full"},{l:"部分做到(5)",v:5,t:"part"},{l:"完全沒做(0)",v:0,t:"zero"}] },
+          { id: "b9", text: "氣管內管取得流程（號數、測試、時機）(10分)", note: "取物正確、備物測試正確", maxVal: 10,
+            deductReasons: ["未測試氣囊(Cuff)漏氣", "漏備通條(Stylet)/潤滑", "插管中斷壓胸過久", "未確認ETT位置/ETCO2"],
+            opts: [{l:"全部做到(10)",v:10,t:"full"},{l:"部分做到(5)",v:5,t:"part"},{l:"完全沒做(0)",v:0,t:"zero"}] },
+          { id: "b10", text: "電擊器使用（焦耳數、不同步、清場、放電、壓胸）(10分)", note: "接上 EKG 導線並轉開開關，RUN 出一段 strip", maxVal: 10,
+            deductReasons: ["未確認非同步/焦耳數錯誤", "放電前清場不確實", "放電後未立即恢復壓胸", "未印出EKG Strip"],
+            opts: [{l:"全部做到(10)",v:10,t:"full"},{l:"部分做到(5)",v:5,t:"part"},{l:"完全沒做(0)",v:0,t:"zero"}] },
+          { id: "b11", text: "備有一般急救用藥 (10分)", note: "", maxVal: 10,
+            deductReasons: ["急救車藥物缺漏", "藥物過期或標示不清"],
+            opts: [{l:"全部做到(10)",v:10,t:"full"},{l:"部分做到(5)",v:5,t:"part"},{l:"完全沒做(0)",v:0,t:"zero"}] },
+          { id: "b12", text: "備有一般急救設備功能完整 (10分)", note: "", maxVal: 10,
+            deductReasons: ["喉頭鏡燈泡不亮", "抽吸設備故障/無負壓", "電擊器電量/導線異常"],
+            opts: [{l:"全部做到(10)",v:10,t:"full"},{l:"部分做到(5)",v:5,t:"part"},{l:"完全沒做(0)",v:0,t:"zero"}] }
+        ]
+      }
+    ]
+  }
+};
+
+let currentRole = "chief";
+let scores = {};
+let itemNotes = {};
+let equipSelected = { 0: false, 1: false, 2: false };
+let microTimers = {};
+
+function switchRole(role) {
+  triggerHaptic();
+  currentRole = role;
+  document.getElementById("tabChief").classList.toggle("active", role === "chief");
+  document.getElementById("tabSubB").classList.toggle("active", role === "subB");
+  renderRubric();
+}
+
+function setScore(id, val) {
+  triggerHaptic();
+  scores[id] = val;
+  renderRubric();
+}
+
+function toggleDeductReason(id, reason) {
+  triggerHaptic();
+  if (!itemNotes[id]) itemNotes[id] = [];
+  if (itemNotes[id].includes(reason)) {
+    itemNotes[id] = itemNotes[id].filter(r => r !== reason);
+  } else {
+    itemNotes[id].push(reason);
+  }
+  renderRubric();
+}
+
+function toggleEquip(idx) {
+  triggerHaptic();
+  equipSelected[idx] = !equipSelected[idx];
+  scores["c3"] = Object.values(equipSelected).filter(Boolean).length * 5;
+  renderRubric();
+}
+
+function toggleMicroTimer(id, limitSec) {
+  triggerHaptic();
+  const mt = microTimers[id];
+  if (mt && mt.running) {
+    clearInterval(mt.intervalId);
+    mt.running = false;
+    const sec = ((Date.now() - mt.startTs) / 1000).toFixed(1);
+    mt.finalSec = Number(sec);
+    if (mt.finalSec <= limitSec) {
+      scores[id] = 5;
+    } else {
+      scores[id] = 0;
+      if (!itemNotes[id]) itemNotes[id] = [];
+      const tag = limitSec === 10 ? "評估超過10秒" : "超過1分鐘才開始壓胸";
+      if (!itemNotes[id].includes(tag)) itemNotes[id].push(tag);
+    }
+    renderRubric();
+  } else {
+    if (mt?.intervalId) clearInterval(mt.intervalId);
+    const startTs = Date.now();
+    microTimers[id] = {
+      running: true, startTs, finalSec: null,
+      intervalId: setInterval(() => {
+        const el = document.getElementById(`mt-disp-${id}`);
+        if (el) {
+          const cur = ((Date.now() - startTs) / 1000).toFixed(1);
+          el.textContent = `${cur} 秒`;
+          el.style.color = Number(cur) > limitSec ? "#dc2626" : "#102f4a";
+        }
+      }, 100)
+    };
+    renderRubric();
+  }
+}
+
+function fillRemainingFull() {
+  triggerHaptic();
+  const data = RUBRICS[currentRole];
+  data.sections.forEach(sec => {
+    sec.items.forEach(it => {
+      if (scores[it.id] === undefined) {
+        if (it.isMultiEquip) {
+          equipSelected = { 0: true, 1: true, 2: true };
+          scores[it.id] = 15;
+        } else {
+          scores[it.id] = it.maxVal;
+        }
+      }
+    });
+  });
+  renderRubric();
+}
+
+function renderRubric() {
+  const data = RUBRICS[currentRole];
+  const container = document.getElementById("rubricContainer");
+  let total = 0, ratedCount = 0, totalItems = 0;
+
+  container.innerHTML = data.sections.map(sec => {
+    let secSum = 0;
+    const rowsHtml = sec.items.map(it => {
+      totalItems++;
+      const val = scores[it.id];
+      const isRated = val !== undefined;
+      if (isRated) { secSum += val; total += val; ratedCount++; }
+
+      let ctrlHtml = "";
+      if (it.isMultiEquip) {
+        ctrlHtml = `<div class="score-pills">` + it.equips.map((eq, idx) => `
+          <button type="button" class="equip-check ${equipSelected[idx] ? 'checked' : ''}" onclick="toggleEquip(${idx})">
+            ${equipSelected[idx] ? '✔' : '☐'} ${eq}
+          </button>`).join("") + `</div>`;
+      } else {
+        ctrlHtml = `<div class="score-pills">` + it.opts.map(o => {
+          const isSel = val === o.v;
+          const cls = isSel ? (o.t === "full" ? "sel-full" : o.t === "part" ? "sel-part" : "sel-zero") : "";
+          return `<button type="button" class="s-pill ${cls}" onclick="setScore('${it.id}', ${o.v})">${o.l}<small>${o.v} 分</small></button>`;
+        }).join("") + `</div>`;
+      }
+
+      let mtHtml = "";
+      if (it.microTimer) {
+        const mt = microTimers[it.id];
+        const isRun = mt?.running;
+        const hasRes = mt?.finalSec !== null && mt?.finalSec !== undefined;
+        const pass = hasRes && mt.finalSec <= it.microTimer.limitSec;
+        mtHtml = `<div class="micro-timer-box">
+          <button type="button" class="mt-btn ${isRun ? 'running' : ''}" onclick="toggleMicroTimer('${it.id}', ${it.microTimer.limitSec})">
+            ${isRun ? '⏹ 停止計時' : it.microTimer.btnLabel}
+          </button>
+          <span class="mt-display" id="mt-disp-${it.id}">${isRun ? '0.0 秒' : hasRes ? mt.finalSec + ' 秒' : '-- 秒'}</span>
+          ${hasRes ? `<span class="mt-status ${pass ? 'pass' : 'fail'}">${pass ? '✓ 達標' : '⚠ 超時'}</span>` : ''}
+        </div>`;
+      }
+
+      const isDeducted = isRated && val < it.maxVal && it.deductReasons;
+      let deductHtml = "";
+      if (isDeducted) {
+        const selReasons = itemNotes[it.id] || [];
+        deductHtml = `<div class="deduct-drawer">
+          <span class="deduct-label">📌 點選扣分原因：</span>
+          ${it.deductReasons.map(r => `
+            <button type="button" class="d-chip ${selReasons.includes(r) ? 'selected' : ''}" onclick="toggleDeductReason('${it.id}', '${r}')">
+              ${selReasons.includes(r) ? '✔ ' : '＋'}${r}
+            </button>
+          `).join("")}
+        </div>`;
+      }
+
+      return `<div class="item-row ${!isRated ? 'unrated' : ''}">
+        <div class="item-top">
+          <div>
+            <div class="item-title">${!isRated ? '<span class="unrated-tag">未評</span>' : ''}${it.text}</div>
+            ${it.note ? `<div class="item-note">備註：${it.note}</div>` : ""}
+            ${mtHtml}
+          </div>
+          ${ctrlHtml}
+        </div>
+        ${deductHtml}
+      </div>`;
+    }).join("");
+
+    return `<section class="card">
+      <div class="sec-head">
+        <span>${sec.title}</span>
+        <span class="sec-badge">小計：${secSum} / ${sec.max} 分</span>
+      </div>
+      ${rowsHtml}
+    </section>`;
+  }).join("");
+
+  document.getElementById("totalScoreDisplay").textContent = `${total} / 100`;
+  document.getElementById("progressDisplay").textContent = `${ratedCount} / ${totalItems} 題`;
+}
+
+function getStructuredRows() {
+  const data = RUBRICS[currentRole];
+  const loc = document.getElementById("drillLocation").value.trim() || "未填寫";
+  const dt = document.getElementById("drillDate").value || "";
+  const ev = document.getElementById("evaluatorName").value.trim() || "未填寫";
+  const comment = document.getElementById("overallComment").value.trim() || "";
+  const uploadTime = new Date().toLocaleString("zh-TW", { hour12: false });
+
+  let total = 0;
+  data.sections.forEach(sec => sec.items.forEach(it => { if (typeof scores[it.id] === "number") total += scores[it.id]; }));
+
+  const headers = ["上傳時間戳記","角色","演習地點","演習日期","評核人員","總得分","類別","查核項目","得分","滿分","扣分原因","整體建議"];
+  const rows = [];
+  data.sections.forEach(sec => {
+    sec.items.forEach(it => {
+      const reasons = (itemNotes[it.id] || []).join("、");
+      rows.push([uploadTime, data.name, loc, dt, ev, total, sec.title, it.text, scores[it.id] ?? "", it.maxVal, reasons, comment]);
+    });
+  });
+  return { sheetName: data.sheetName, headers, rows };
+}
+
+function uploadToGoogleSheet() {
+  triggerHaptic();
+  const btn = document.getElementById("uploadBtn");
+  const statusEl = document.getElementById("statusMsg");
+  const payload = getStructuredRows();
+
+  btn.disabled = true;
+  btn.textContent = "⏳ 正在上傳至 Google 試算表...";
+  statusEl.style.color = "#2684ff";
+  statusEl.textContent = "資料傳送中，請稍候...";
+
+  fetch(GAS_WEBAPP_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    btn.disabled = false;
+    btn.textContent = "☁️ 一鍵上傳 Google 試算表";
+    statusEl.style.color = "#16a34a";
+    statusEl.textContent = `✓ 已成功寫入 Google 試算表【${payload.sheetName}】分頁！（${new Date().toLocaleTimeString("zh-TW",{hour12:false})}）`;
+  })
+  .catch(() => {
+    btn.disabled = false;
+    btn.textContent = "☁️ 一鍵上傳 Google 試算表";
+    statusEl.style.color = "#dc2626";
+    statusEl.textContent = "⚠ 網路連線異常，請改點「下載備援 CSV」保存紀錄！";
+  });
+}
+
+function buildReportText() {
+  const data = RUBRICS[currentRole];
+  const loc = document.getElementById("drillLocation").value.trim() || "未填寫";
+  const dt = document.getElementById("drillDate").value || "";
+  const ev = document.getElementById("evaluatorName").value.trim() || "未填寫";
+  const comment = document.getElementById("overallComment").value.trim() || "無";
+
+  let total = 0;
+  const itemLines = [], highlights = [], improvements = [];
+
+  data.sections.forEach(sec => {
+    itemLines.push(`【${sec.title}】`);
+    sec.items.forEach(it => {
+      const v = scores[it.id];
+      const vStr = v !== undefined ? `${v} 分` : "未評";
+      const reasons = (itemNotes[it.id] && itemNotes[it.id].length) ? `（扣分原因：${itemNotes[it.id].join("、")}）` : "";
+      if (typeof v === "number") {
+        total += v;
+        if (v === it.maxVal) highlights.push(it.text.replace(/\(\d+分\)/g, "").trim());
+        else improvements.push(`${it.text.replace(/\(\d+分\)/g, "").trim()} [${v}/${it.maxVal}分]${reasons}`);
+      }
+      itemLines.push(`- ${it.text} ➔ ${vStr}${reasons}`);
+    });
+  });
+
+  return [
+    `奇美醫療財團法人佳里奇美醫院｜${data.name}`,
+    `演習地點：${loc} ｜ 日期：${dt} ｜ 評核人員：${ev}`,
+    `總得分：${total} / 100 分`,
+    "----------------------------------------",
+    ...itemLines,
+    "----------------------------------------",
+    "【Debriefing 覆盤重點自動彙整】",
+    `✔ 滿分達標項目（共 ${highlights.length} 項）：${highlights.length ? highlights.join("、") : "無"}`,
+    `⚠ 待改善與扣分項目（共 ${improvements.length} 項）：${improvements.length ? improvements.join("；") : "全數滿分達標！"}`,
+    `📝 評核人員整體建議：${comment}`
+  ].join("\n");
+}
+
+function copyReport() {
+  const txt = buildReportText();
+  const statusEl = document.getElementById("statusMsg");
+  const done = () => {
+    statusEl.style.color = "#16a34a";
+    statusEl.textContent = "✓ Debriefing 評核報告已複製！可直接貼上報告或 LINE 群組。";
+    setTimeout(() => statusEl.textContent = "", 4000);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(done);
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy");
+    document.body.removeChild(ta); done();
+  }
+}
+
+function exportCSV() {
+  const payload = getStructuredRows();
+  const dt = document.getElementById("drillDate").value;
+  const csv = "\uFEFF" + [payload.headers, ...payload.rows].map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `急救演習評核_${currentRole === 'chief' ? '主審' : '副審B'}_${dt}.csv`;
+  a.click();
+}
+
+function resetForm() {
+  if (!confirm("確定要清空目前的分數與扣分原因重新評核嗎？")) return;
+  Object.values(microTimers).forEach(mt => { if (mt?.intervalId) clearInterval(mt.intervalId); });
+  scores = {}; itemNotes = {}; microTimers = {};
+  equipSelected = { 0: false, 1: false, 2: false };
+  document.getElementById("overallComment").value = "";
+  renderRubric();
+}
+
+renderRubric();
+</script>
+</body>
+</html>
